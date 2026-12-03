@@ -1,0 +1,132 @@
+{
+  "selected_model": "Random Forest",
+  "selected_metrics": {
+    "model": "Random Forest",
+    "accuracy": 0.9016,
+    "precision": 0.8667,
+    "recall": 0.9286,
+    "f1": 0.8966,
+    "roc_auc": 0.9621
+  },
+  "comparison": [
+    {
+      "model": "Logistic Regression",
+      "accuracy": 0.8689,
+      "precision": 0.8125,
+      "recall": 0.9286,
+      "f1": 0.8667,
+      "roc_auc": 0.9502
+    },
+    {
+      "model": "Decision Tree",
+      "accuracy": 0.7869,
+      "precision": 0.7419,
+      "recall": 0.8214,
+      "f1": 0.7797,
+      "roc_auc": 0.8782
+    },
+    {
+      "model": "Random Forest",
+      "accuracy": 0.9016,
+      "precision": 0.8667,
+      "recall": 0.9286,
+      "f1": 0.8966,
+      "roc_auc": 0.9621
+    }
+  ],
+  "confusion_matrix": [
+    [
+      29,
+      4
+    ],
+    [
+      2,
+      26
+    ]
+  ],
+  "classification_report": {
+    "0": {
+      "precision": 0.9354838709677419,
+      "recall": 0.8787878787878788,
+      "f1-score": 0.90625,
+      "support": 33.0
+    },
+    "1": {
+      "precision": 0.8666666666666667,
+      "recall": 0.9285714285714286,
+      "f1-score": 0.896551724137931,
+      "support": 28.0
+    },
+    "accuracy": 0.9016393442622951,
+    "macro avg": {
+      "precision": 0.9010752688172043,
+      "recall": 0.9036796536796536,
+      "f1-score": 0.9014008620689655,
+      "support": 61.0
+    },
+    "weighted avg": {
+      "precision": 0.9038956460426582,
+      "recall": 0.9016393442622951,
+      "f1-score": 0.9017983323911815,
+      "support": 61.0
+    }
+  },
+  "feature_importance": [
+    {
+      "feature": "thal",
+      "importance": 0.17491
+    },
+    {
+      "feature": "cp",
+      "importance": 0.14428
+    },
+    {
+      "feature": "ca",
+      "importance": 0.12094
+    },
+    {
+      "feature": "thalach",
+      "importance": 0.11217
+    },
+    {
+      "feature": "oldpeak",
+      "importance": 0.08671
+    },
+    {
+      "feature": "age",
+      "importance": 0.07259
+    },
+    {
+      "feature": "exang",
+      "importance": 0.06135
+    },
+    {
+      "feature": "chol",
+      "importance": 0.06122
+    },
+    {
+      "feature": "trestbps",
+      "importance": 0.05629
+    },
+    {
+      "feature": "slope",
+      "importance": 0.04348
+    },
+    {
+      "feature": "sex",
+      "importance": 0.04157
+    },
+    {
+      "feature": "restecg",
+      "importance": 0.01944
+    },
+    {
+      "feature": "fbs",
+      "importance": 0.00504
+    }
+  ],
+  "dataset_rows": 303,
+  "train_rows": 242,
+  "test_rows": 61,
+  "note": "Metrics are from one stratified hold-out split; not clinical validation."
+}

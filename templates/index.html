@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1220">
+  <title>CardioAI | Heart Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">✚</span><span>Cardio<span class="brand-accent">AI</span><small>HEART INTELLIGENCE</small></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <nav class="nav">
+      <button class="nav-link active" data-page="dashboard"><span>▦</span> Overview</button>
+      <button class="nav-link" data-page="predict"><span>♡</span> New assessment</button>
+      <button class="nav-link" data-page="history"><span>◷</span> Patient history</button>
+      <button class="nav-link" data-page="analytics"><span>⌁</span> Model analytics</button>
+      <button class="nav-link" data-page="education"><span>＋</span> Heart health guide</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="secure-note"><span class="secure-dot"></span><div><b>Local workspace</b><small>Data stored on this device</small></div></div>
+      <div class="sidebar-version">CARDIOAI <span>v1.0</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">CARDIOVASCULAR INTELLIGENCE</div><h1 id="page-title">Overview</h1></div>
+      <div class="top-actions"><span class="status-pill" id="model-status"><i></i> Checking model</span><div class="avatar">CA</div></div>
+    </header>
+
+    <section class="page active" id="page-dashboard">
+      <div class="welcome-panel">
+        <div><span class="welcome-kicker">YOUR HEALTH DATA WORKSPACE</span><h2>Understand the signals.<br><em>Make informed next steps.</em></h2><p>Machine-learning insights designed to support learning and structured review.</p><button class="btn btn-light" data-go="predict">Start an assessment <span>→</span></button></div>
+        <div class="heart-art"><div class="pulse-ring ring-one"></div><div class="pulse-ring ring-two"></div><div class="heart-icon">♥</div><div class="pulse-line"></div></div>
+        <div class="welcome-orb"></div>
+      </div>
+      <div class="metric-grid">
+        <article class="metric-card"><div class="metric-top"><span>Total assessments</span><span class="metric-icon blue">▤</span></div><strong id="total-count">0</strong><small>Saved in this workspace</small></article>
+        <article class="metric-card"><div class="metric-top"><span>Positive model outputs</span><span class="metric-icon coral">♡</span></div><strong id="positive-count">0</strong><small>Model classified positive</small></article>
+        <article class="metric-card"><div class="metric-top"><span>Negative model outputs</span><span class="metric-icon green">✓</span></div><strong id="negative-count">0</strong><small>Model classified negative</small></article>
+        <article class="metric-card"><div class="metric-top"><span>Selected algorithm</span><span class="metric-icon violet">✧</span></div><strong class="model-name" id="selected-model">—</strong><small>Chosen using held-out F1-score</small></article>
+      </div>
+      <div class="content-grid">
+        <article class="panel"><div class="panel-heading"><div><span class="eyebrow">RECENT ACTIVITY</span><h3>Latest assessments</h3></div><button class="text-button" data-go="history">View history →</button></div><div id="recent-table" class="table-wrap"><div class="empty-state">No assessments yet. Start your first assessment.</div></div></article>
+        <article class="panel model-panel"><div class="panel-heading"><div><span class="eyebrow">MODEL SNAPSHOT</span><h3>Evaluation overview</h3></div><span class="mini-tag">Test set</span></div><div class="score-row"><span>Accuracy</span><b id="dash-accuracy">—</b></div><div class="progress"><i id="accuracy-bar"></i></div><div class="score-row"><span>Precision</span><b id="dash-precision">—</b></div><div class="progress"><i id="precision-bar"></i></div><div class="score-row"><span>Recall</span><b id="dash-recall">—</b></div><div class="progress"><i id="recall-bar"></i></div><div class="score-row"><span>F1-score</span><b id="dash-f1">—</b></div><div class="progress"><i id="f1-bar"></i></div><p class="muted tiny">Metrics reflect one test split of a small historical dataset—not clinical validation.</p></article>
+      </div>
+      <div class="disclaimer"><b>Important:</b> CardioAI is an educational machine-learning project, not a medical device. Its outputs cannot diagnose, rule out, or stage heart disease.</div>
+    </section>
+
+    <section class="page" id="page-predict">
+      <div class="section-intro"><div><span class="eyebrow">NEW PATIENT ASSESSMENT</span><h2>Enter clinical parameters</h2><p>Enter values using the same coding scheme as the Cleveland dataset.</p></div><span class="form-step">01 <i>/</i> INPUT</span></div>
+      <form id="prediction-form" class="panel form-panel">
+        <div class="form-section-title"><span class="section-number">01</span><div><h3>Patient details</h3><p>Basic identifying information for this local record.</p></div></div>
+        <div class="field-grid two"><label>Patient name<input name="patient_name" type="text" placeholder="Enter patient name" maxlength="80"></label><label>Age (years)<input name="age" type="number" min="1" max="100" value="54" required></label></div>
+        <div class="form-section-title"><span class="section-number">02</span><div><h3>Health parameters</h3><p>Use the source dataset's units and numeric categories.</p></div></div>
+        <div class="field-grid three">
+          <label>Sex code<select name="sex"><option value="1">1 — Male</option><option value="0">0 — Female</option></select></label>
+          <label>Chest pain type<select name="cp"><option value="1">1 — Typical angina</option><option value="2">2 — Atypical angina</option><option value="3">3 — Non-anginal pain</option><option value="4">4 — Asymptomatic</option></select></label>
+          <label>Resting BP (mm Hg)<input name="trestbps" type="number" min="50" max="250" value="130" required></label>
+          <label>Cholesterol (mg/dl)<input name="chol" type="number" min="50" max="700" value="240" required></label>
+          <label>Fasting blood sugar >120 mg/dl<select name="fbs"><option value="0">0 — No</option><option value="1">1 — Yes</option></select></label>
+          <label>Resting ECG<select name="restecg"><option value="0">0 — Normal</option><option value="1">1 — ST-T abnormality</option><option value="2">2 — LV hypertrophy</option></select></label>
+          <label>Maximum heart rate<input name="thalach" type="number" min="50" max="250" value="150" required></label>
+          <label>Exercise-induced angina<select name="exang"><option value="0">0 — No</option><option value="1">1 — Yes</option></select></label>
+          <label>Oldpeak (ST depression)<input name="oldpeak" type="number" min="0" max="10" step="0.1" value="1.0" required></label>
+          <label>Slope of peak exercise ST segment<select name="slope"><option value="1">1 — Upsloping</option><option value="2">2 — Flat</option><option value="3">3 — Downsloping</option></select></label>
+          <label>Major vessels (0–3)<select name="ca"><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
+          <label>Thal code<select name="thal"><option value="3">3 — Normal</option><option value="6">6 — Fixed defect</option><option value="7">7 — Reversible defect</option></select></label>
+        </div>
+        <div class="form-footer"><span class="muted tiny">All 13 model features are required. Use clinically measured values.</span><button class="btn btn-primary" type="submit" id="predict-btn">Run AI assessment <span>→</span></button></div>
+      </form>
+      <div id="result-panel" class="panel result-panel hidden"></div>
+    </section>
+
+    <section class="page" id="page-history">
+      <div class="section-intro"><div><span class="eyebrow">LOCAL RECORDS</span><h2>Patient history</h2><p>Review assessments saved in your local SQLite database.</p></div><a class="btn btn-outline" href="/api/history.csv">Export CSV ↓</a></div>
+      <article class="panel"><div id="history-table" class="table-wrap"><div class="empty-state">Loading history…</div></div></article>
+    </section>
+
+    <section class="page" id="page-analytics">
+      <div class="section-intro"><div><span class="eyebrow">MODEL TRANSPARENCY</span><h2>Model analytics</h2><p>Evaluation results from the held-out test set used during training.</p></div><span class="mini-tag">Offline evaluation</span></div>
+      <div class="analytics-grid">
+        <article class="panel"><div class="panel-heading"><div><span class="eyebrow">ALGORITHM BENCHMARK</span><h3>Model comparison</h3></div></div><canvas id="model-chart" height="220"></canvas></article>
+        <article class="panel"><div class="panel-heading"><div><span class="eyebrow">SELECTED MODEL</span><h3>Confusion matrix</h3></div></div><div id="confusion-matrix" class="confusion"></div><p class="muted tiny">Rows = actual class; columns = predicted class. 0 = negative, 1 = positive.</p></article>
+      </div>
+      <article class="panel"><div class="panel-heading"><div><span class="eyebrow">MODEL INTERPRETABILITY</span><h3>Globally influential features</h3></div></div><div id="importance-list" class="importance-list"></div><p class="muted tiny">Feature importance indicates how the fitted model uses features overall. It does not establish medical causation or explain an individual prediction.</p></article>
+      <article class="disclaimer">Metrics are dataset-specific estimates. The Cleveland dataset is small and historical; independent external validation is required before any clinical use.</article>
+    </section>
+
+    <section class="page" id="page-education">
+      <div class="section-intro"><div><span class="eyebrow">LEARN & UNDERSTAND</span><h2>Heart health guide</h2><p>General educational information—not a patient-specific assessment.</p></div></div>
+      <div class="education-grid">
+        <article class="edu-card edu-feature"><span class="edu-icon">♡</span><span class="eyebrow">THE BASICS</span><h3>What is coronary heart disease?</h3><p>Coronary heart disease occurs when the arteries supplying the heart muscle become narrowed or blocked, often due to atherosclerotic plaque. This can reduce blood flow to the heart.</p></article>
+        <article class="edu-card"><span class="edu-icon">⌁</span><h3>Common risk factors</h3><p>High blood pressure, abnormal cholesterol, smoking, diabetes, physical inactivity, age, and family history can contribute to cardiovascular risk.</p></article>
+        <article class="edu-card"><span class="edu-icon">♡</span><h3>Possible symptoms</h3><p>Symptoms may include chest discomfort, breathlessness, fatigue, or discomfort in the arm, jaw, back, or neck. Some people have no obvious symptoms.</p></article>
+        <article class="edu-card"><span class="edu-icon">＋</span><h3>How severity is assessed</h3><p>Clinicians consider symptoms, examination, ECG, blood tests, imaging, and sometimes coronary investigations. A single questionnaire or binary ML output cannot determine clinical stage.</p></article>
+        <article class="edu-card"><span class="edu-icon">⚕</span><h3>About disease stages</h3><p>There is no universal four-stage scale that this project can infer. Clinical classifications depend on the condition and validated tests. CardioAI does not assign Stage 1–4.</p></article>
+        <article class="edu-card"><span class="edu-icon">✚</span><h3>When to seek urgent help</h3><p>New or severe chest pain, severe shortness of breath, fainting, or symptoms suggestive of a heart attack require urgent medical assessment. Do not wait for an app prediction.</p></article>
+      </div>
+      <div class="disclaimer"><b>Reminder:</b> For personal health concerns, consult a qualified healthcare professional. In an emergency, contact local emergency services.</div>
+    </section>
+    <footer>CardioAI <span>•</span> Academic project prototype <span>•</span> Not for clinical decision-making</footer>
+  </main>
+</div>
+<div id="toast" class="toast"></div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body></html>
