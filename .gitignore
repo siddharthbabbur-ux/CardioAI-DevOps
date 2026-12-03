@@ -18,9 +18,12 @@ instance/*.db
 instance/*.sqlite
 instance/*.sqlite3
 
-# Local datasets
+# Dataset files
+# Keep the required Cleveland datasets in GitHub
 data/*
 !data/.gitkeep
+!data/cleveland_heart_disease.csv
+!data/processed.cleveland.data
 
 # IDE and operating system files
 .vscode/
